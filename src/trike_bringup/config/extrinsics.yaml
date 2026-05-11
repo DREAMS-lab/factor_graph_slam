@@ -1,0 +1,19 @@
+# Hand-set extrinsics for the trike platform.
+# The bag's /tf is empty (only /tf_static with 1 message), so we publish these
+# as static transforms at startup. Refine once we measure the platform.
+#
+# Convention: [tx, ty, tz, qx, qy, qz, qw]
+# Units: metres, quaternions normalised.
+
+frames:
+  # Identity for now: treat the velodyne frame as base_link to make life easy.
+  # When real extrinsics are known, set base_link as the trike body and offset
+  # the rest from there.
+  base_link_to_velodyne: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+
+  # Stereo left camera: assume mounted ~30 cm forward of base, 20 cm up.
+  # Camera optical convention: +Z forward, +X right, +Y down. We rotate the
+  # base->cam_optical so that the camera looks along base +X.
+  # qx=-0.5, qy=0.5, qz=-0.5, qw=0.5 maps base (X-fwd, Y-left, Z-up) to
+  # camera optical (Z-fwd, X-right, Y-down).
+  base_link_to_stereo_left: [0.30, 0.0, 0.20, -0.5, 0.5, -0.5, 0.5]

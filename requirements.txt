@@ -1,0 +1,26 @@
+# Python dependencies for trike_ws.
+# Install into a venv at the workspace root and source env.sh.
+# ROS 2 Jazzy + cv_bridge + tf2 come from apt, not pip.
+#
+#   python3 -m venv --system-site-packages .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# Pins reflect the versions the project has been run against.
+
+numpy==1.26.4
+pyyaml==6.0.1
+matplotlib==3.6.3
+
+opencv-python==4.11.0.86
+
+# SLAM backend
+gtsam==4.2
+
+# LiDAR odometry
+kiss-icp==1.3.0
+
+# Semantic detector. Match the CUDA wheel for your driver; the default
+# index here installs the CPU/CUDA build the resolver picks.
+ultralytics==8.4.47
+torch==2.5.1

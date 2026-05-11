@@ -1,0 +1,34 @@
+# colcon
+build/
+install/
+log/
+
+# venv
+.venv/
+*.egg-info/
+__pycache__/
+*.py[cod]
+
+# model weights (large, fetched by ultralytics)
+*.pt
+*.onnx
+
+# run artefacts
+maps/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# rosbag2
+*.mcap
+*.db3
+
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
